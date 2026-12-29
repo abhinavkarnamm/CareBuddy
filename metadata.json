@@ -1,0 +1,9 @@
+{
+  "name": "Remix: CareBuddy",
+  "description": "A simple, accessible, and user-friendly assistant for elderly care, focusing on safety, housekeeping, and community.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera",
+    "microphone"
+  ]
+}

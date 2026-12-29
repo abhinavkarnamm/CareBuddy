@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lavender-50: #fdfcff;
+  --color-lavender-100: #f8f7ff;
+  --color-lavender-200: #f0eeff;
+  --color-lavender-300: #e0dbff;
+  --color-lavender-400: #c1b8ff;
+  --color-lavender-500: #a295ff;
+  
+  --color-calm-white: #ffffff;
+  --color-calm-gray: #f9fafb;
+}
+
+body {
+  @apply bg-lavender-50 text-slate-800 antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.btn-shadow {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+}
+
+@utility no-scrollbar {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

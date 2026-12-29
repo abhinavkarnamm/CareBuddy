@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores user profile information and emergency contacts.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique identifier for the user." },
+        "displayName": { "type": "string", "description": "The user's display name." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." },
+        "photoURL": { "type": "string", "format": "uri", "description": "The URL of the user's profile photo." },
+        "emergencyContacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "phone": { "type": "string" },
+              "relation": { "type": "string" }
+            },
+            "required": ["name", "phone", "relation"]
+          },
+          "description": "A list of emergency contacts for the user."
+        }
+      },
+      "required": ["uid", "displayName", "email"]
+    },
+    "Medicine": {
+      "title": "Medicine",
+      "description": "Stores information about a user's medications.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user who owns this medicine record." },
+        "name": { "type": "string", "description": "The name of the medicine." },
+        "frequency": { "type": "string", "description": "How often the medicine should be taken." },
+        "mealTiming": { "type": "string", "enum": ["pre-meal", "post-meal"], "description": "When to take the medicine relative to meals." },
+        "timeOfDay": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["morning", "afternoon", "night"] },
+          "description": "The times of day to take the medicine."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the record was created." },
+        "deleted": { "type": "boolean", "description": "Soft delete flag." }
+      },
+      "required": ["userId", "name", "frequency", "mealTiming", "timeOfDay", "createdAt"]
+    },
+    "Request": {
+      "title": "Request",
+      "description": "Stores assistance requests made by users.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user making the request." },
+        "type": { "type": "string", "description": "The type of assistance requested." },
+        "status": { "type": "string", "enum": ["requested", "accepted", "completed"], "description": "The current status of the request." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the request was made." },
+        "details": { "type": "string", "description": "Additional details about the request." }
+      },
+      "required": ["userId", "type", "status", "createdAt"]
+    },
+    "MealLog": {
+      "title": "MealLog",
+      "description": "Stores logs of meals consumed or skipped and medication adherence.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the user." },
+        "mealType": { "type": "string", "description": "The type of meal (e.g., breakfast, lunch, dinner)." },
+        "status": { "type": "string", "enum": ["consumed", "skipped"], "description": "Whether the meal was consumed or skipped." },
+        "medicationTaken": { "type": "boolean", "description": "Whether medication was taken with the meal." },
+        "timestamp": { "type": "string", "format": "date-time", "description": "When the log was created." }
+      },
+      "required": ["userId", "mealType", "status", "medicationTaken", "timestamp"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Stores community chat messages.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The UID of the sender." },
+        "userName": { "type": "string", "description": "The display name of the sender." },
+        "userPhoto": { "type": "string", "format": "uri", "description": "The photo URL of the sender." },
+        "text": { "type": "string", "description": "The message text." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the message was sent." }
+      },
+      "required": ["userId", "userName", "userPhoto", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "medicines/{medicineId}": {
+      "schema": "Medicine",
+      "description": "Medication records."
+    },
+    "requests/{requestId}": {
+      "schema": "Request",
+      "description": "Assistance requests."
+    },
+    "mealLogs/{logId}": {
+      "schema": "MealLog",
+      "description": "Meal and medication logs."
+    },
+    "messages/{messageId}": {
+      "schema": "Message",
+      "description": "Community chat messages."
+    }
+  }
+}
